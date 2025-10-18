@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Zavora Jewelry — Student Preference Survey</title>
+
+<!-- ====== STYLES ====== -->
+<style>
+  :root {
+    --bg:#f9f5ee;
+    --card:#fff;
+    --accent:#722f37;
+    --muted:#7a5a5a;
+    --danger:#c62828;
+    font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  body {
+    background:var(--bg);
+    margin:0;
+    padding:20px;
+    color:var(--muted);
+  }
+  .container { max-width:920px; margin:0 auto; }
+  header { display:flex; align-items:center; gap:18px; margin-bottom:18px; }
+  header img { width:64px; height:64px; border-radius:8px; object-fit:cover; border:2px solid rgba(114,47,55,0.12); }
+  h1 { margin:0; color:var(--accent); font-family:"Playfair Display",serif; }
+  p.lead { margin:6px 0 18px; color:#5b4343; }
+  .card {
+    background:var(--card);
+    padding:18px;
+    border-radius:12px;
+    box-shadow:0 6px 20px rgba(114,47,55,0.06);
+    margin-bottom:16px;
+  }
+  label { display:block; font-weight:600; margin-bottom:6px; color:#3f2b2b; }
+  .muted { color:#6d5555; font-size:14px; }
+  .row { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .row-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .full { grid-column:1 / -1; }
+  input[type="text"], input[type="email"], select, textarea {
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #e6dcd8;
+    background:#fff;
+  }
+  input[type="checkbox"], input[type="radio"] { margin-right:8px; }
+  .actions { display:flex; gap:12px; align-items:center; margin-top:10px; }
+  button {
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    padding:10px 16px;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:600;
+  }
+  button.ghost { background:transparent; border:1px solid rgba(114,47,55,0.12); color:var(--muted); }
+  .results { margin-top:12px; }
+  .bar { height:18px; background:#f0e7e6; border-radius:18px; overflow:hidden; margin:6px 0; }
+  .bar > span {
+    display:block; height:100%; background:var(--accent);
+    width:0; color:#fff; padding-left:8px; box-sizing:border-box; font-size:13px;
+  }
+  .small { font-size:13px; color:#6a5252; }
+  .admin { display:flex; gap:8px; justify-content:flex-end; }
+  .export { background:#2b6cb0; }
+  @media (max-width:720px) {
+    .row, .row-3 { grid-template-columns:1fr; }
+    header { flex-direction:column; align-items:flex-start; gap:8px; }
+    .admin { justify-content:flex-start; }
+  }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- ====== QR CODE SECTION ====== -->
+<div style="text-align:center; margin-bottom:18px;">
+  <p style="color:#7a5a5a;">📱 Scan to fill the Zavora Jewelry Preference Survey:</p>
+  <img src="https://api.qrserver.com/v1/create-qr-code/?data=https%3A%2F%2Fdrive.google.com%2Fuc%3Fexport%3Dview%26id%3D1eWpS3_PMTLFvVPXvxmGU8zqeltY9dQ40&size=160x160"
+       alt="Survey QR Code"
+       style="border:3px solid #e2d4d2; border-radius:12px; padding:6px;">
+  <p style="font-size:14px; color:#5b4343;">
+    or visit: <strong>https://drive.google.com/uc?export=view&id=1eWpS3_PMTLFvVPXvxmGU8zqeltY9dQ40</strong>
+  </p>
+</div>
+
+
+  <!-- ====== HEADER ====== -->
+  <header>
+    <img src="logo.jpg" alt="Zavora logo" onerror="this.style.display='none'">
+    <div>
+      <h1>Zavora Jewelry — Student Preference Survey</h1>
+      <p class="lead">Help us choose the jewelry you want to see at our university stall.  
+      Your feedback directly influences our product selection!</p>
+    </div>
+  </header>
+
+  <!-- ====== SURVEY FORM ====== -->
+  <form id="surveyForm" class="card" autocomplete="off">
+
+    <div class="row">
+      <div>
+        <label>Name (optional)</label>
+        <input id="name" type="text" placeholder="Your name">
+      </div>
+      <div>
+        <label>Email (optional)</label>
+        <input id="email" type="email" placeholder="Your email">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Age group</label>
+        <select id="age" required>
+          <option value="">Select</option>
+          <option>Under 18</option>
+          <option>18–20</option>
+          <option>21–24</option>
+          <option>25+</option>
+        </select>
+      </div>
+      <div>
+        <label>Gender (optional)</label>
+        <select id="gender">
+          <option value="">Prefer not to say</option>
+          <option>Female</option>
+          <option>Male</option>
+          <option>Non-binary</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <label>Which jewelry types do you like? (Select all that apply)</label>
+      <div class="row-3">
+        <label><input type="checkbox" name="type" value="Rings"> Rings</label>
+        <label><input type="checkbox" name="type" value="Necklaces"> Necklaces</label>
+        <label><input type="checkbox" name="type" value="Earrings"> Earrings</label>
+        <label><input type="checkbox" name="type" value="Bracelets"> Bracelets</label>
+        <label><input type="checkbox" name="type" value="Anklets"> Anklets</label>
+        <label><input type="checkbox" name="type" value="Sets"> Bridal / Sets</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <label>Preferred style (Choose up to 2)</label>
+      <div class="row-3">
+        <label><input type="checkbox" name="style" value="Minimalist"> Minimalist</label>
+        <label><input type="checkbox" name="style" value="Vintage"> Vintage</label>
+        <label><input type="checkbox" name="style" value="Statement"> Statement</label>
+        <label><input type="checkbox" name="style" value="Bohemian"> Bohemian</label>
+        <label><input type="checkbox" name="style" value="Classic"> Classic</label>
+        <label><input type="checkbox" name="style" value="Trendy"> Trendy</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <label>Preferred material</label>
+      <div class="row-3">
+        <label><input type="radio" name="material" value="Gold" required> Gold</label>
+        <label><input type="radio" name="material" value="Silver"> Silver</label>
+        <label><input type="radio" name="material" value="Plated"> Gold-plated / Rhodium-plated</label>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Preferred gemstone(s)</label>
+        <select id="gem" multiple size="4">
+          <option>None / plain metal</option>
+          <option>Diamond / CZ</option>
+          <option>Ruby</option>
+          <option>Emerald</option>
+          <option>Sapphire</option>
+          <option>Pearl</option>
+          <option>Opal</option>
+        </select>
+        <p class="small">Hold Ctrl/Cmd to select multiple</p>
+      </div>
+      <div>
+        <label>Typical price you would pay (for everyday jewelry)</label>
+        <select id="priceRange" required>
+          <option value="">Select</option>
+          <option>Under PKR 2,000</option>
+          <option>PKR 2,000–5,000</option>
+          <option>PKR 5,000–12,000</option>
+          <option>PKR 12,000+</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card full">
+      <label>What occasions do you buy jewelry for?</label>
+      <div class="row-3">
+        <label><input type="checkbox" name="occasion" value="Daily wear"> Daily wear</label>
+        <label><input type="checkbox" name="occasion" value="Parties"> Parties</label>
+        <label><input type="checkbox" name="occasion" value="Weddings"> Weddings</label>
+        <label><input type="checkbox" name="occasion" value="Gifts"> Gifts</label>
+        <label><input type="checkbox" name="occasion" value="Religious"> Religious / Cultural</label>
+        <label><input type="checkbox" name="occasion" value="Graduation"> Graduation</label>
+      </div>
+    </div>
+
+    <div class="card full">
+      <label>Where do you usually buy jewelry?</label>
+      <select id="buyPlace">
+        <option>Local market / stall</option>
+        <option>Branded store / mall</option>
+        <option>Online marketplaces</option>
+        <option>Friends / custom makers</option>
+      </select>
+    </div>
+
+    <div class="card full">
+      <label>Any other comments or preferences?</label>
+      <textarea id="comments" rows="4" placeholder="Colors, sizes, favorite brands, etc..."></textarea>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Submit Survey</button>
+      <button type="button" class="ghost" id="viewResultsBtn">View Results</button>
+      <div style="flex:1"></div>
+      <div class="admin">
+        <button type="button" class="export" id="exportCsvBtn">Export CSV</button>
+        <button type="button" class="ghost" id="clearBtn">Clear Data</button>
+      </div>
+    </div>
+  </form>
+
+  <div id="results" class="card" style="display:none">
+    <h3 style="margin-top:0;color:var(--accent)">Aggregated Results</h3>
+    <div id="summary"></div>
+  </div>
+
+  <footer style="margin-top:18px;text-align:center;color:#6d5555">
+    Zavora Jewelry — Student Survey • Isra University Stall Project
+  </footer>
+</div>
+
+<!-- ====== SCRIPT ====== -->
+<script>
+const LS_KEY = 'zavora_survey_responses';
+function loadResponses(){try{return JSON.parse(localStorage.getItem(LS_KEY))||[];}catch{return[];}}
+function saveResponses(a){localStorage.setItem(LS_KEY,JSON.stringify(a));}
+function resetResponses(){localStorage.removeItem(LS_KEY);}
+function readChecks(n){return Array.from(document.querySelectorAll('input[name="'+n+'"]:checked')).map(el=>el.value);}
+function buildResponse(){return{
+ timestamp:new Date().toISOString(),
+ name:document.getElementById('name').value.trim(),
+ email:document.getElementById('email').value.trim(),
+ age:document.getElementById('age').value,
+ gender:document.getElementById('gender').value,
+ types:readChecks('type'),
+ styles:readChecks('style'),
+ material:(document.querySelector('input[name="material"]:checked')||{}).value||'',
+ gems:Array.from(document.getElementById('gem').selectedOptions).map(o=>o.value),
+ priceRange:document.getElementById('priceRange').value,
+ occasions:readChecks('occasion'),
+ buyPlace:document.getElementById('buyPlace').value,
+ comments:document.getElementById('comments').value.trim()
+};}
+function showSummary(){
+ const all=loadResponses(),total=all.length,box=document.getElementById('summary');
+ if(!total){box.innerHTML='<p>No responses yet.</p>';document.getElementById('results').style.display='block';return;}
+ function count(k){const c={};all.forEach(r=>{let v=r[k];if(Array.isArray(v))v.forEach(i=>c[i]=(c[i]||0)+1);else if(v)c[v]=(c[v]||0)+1;});return c;}
+ function render(t,o){let h=`<h4>${t}</h4>`;for(const[k,v]of Object.entries(o)){const p=Math.round((v/total)*100);
+ h+=`<div>${k} — ${v} (${p}%)</div><div class="bar"><span style="width:${p}%">${p}%</span></div>`;}return h;}
+ let html=`<p>Total responses: <strong>${total}</strong></p>`;
+ html+=render("Jewelry types",count('types'));
+ html+=render("Styles",count('styles'));
+ html+=render("Materials",count('material'));
+ html+=render("Price Range",count('priceRange'));
+ html+=render("Occasions",count('occasions'));
+ box.innerHTML=html;
+ document.getElementById('results').style.display='block';
+}
+document.getElementById('surveyForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const age=document.getElementById('age').value,mat=document.querySelector('input[name="material"]:checked'),price=document.getElementById('priceRange').value;
+ if(!age||!mat||!price){alert('Please complete required fields.');return;}
+ const all=loadResponses();all.push(buildResponse());saveResponses(all);
+ alert('Thank you! Your response has been recorded.');e.target.reset();showSummary();
+});
+document.getElementById('viewResultsBtn').addEventListener('click',showSummary);
+document.getElementById('exportCsvBtn').addEventListener('click',()=>{
+ const all=loadResponses();if(!all.length)return alert('No data.');
+ const headers=Object.keys(all[0]);const csv=[headers.join(',')];
+ all.forEach(r=>csv.push(headers.map(h=>`"${(Array.isArray(r[h])?r[h].join('|'):r[h]||'').replace(/"/g,'""')}"`).join(',')));
+ const blob=new Blob([csv.join('\n')],{type:'text/csv'}),url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='survey.csv';a.click();URL.revokeObjectURL(url);
+});
+document.getElementById('clearBtn').addEventListener('click',()=>{if(confirm('Clear all data?')){resetResponses();alert('Cleared.');document.getElementById('results').style.display='none';}});
+document.addEventListener('DOMContentLoaded',()=>{if(loadResponses().length)showSummary();});
+</script>
+</body>
+</html>
